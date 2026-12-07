@@ -1,0 +1,53 @@
+{% extends "comparison/base.html" %}
+
+{% block title %}История сравнений{% endblock %}
+
+{% block content %}
+<h1 class="page-title">История сравнений</h1>
+
+{% if results %}
+<div class="history-table-wrapper">
+    <table class="history-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Изображения</th>
+                <th>dHash</th>
+                <th>SSIM</th>
+                <th>MSE</th>
+                <th>PSNR</th>
+                <th>Гистограммы</th>
+                <th>ORB</th>
+                <th>Вердикт</th>
+                <th>Дата</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in results %}
+            <tr>
+                <td>{{ r.pk }}</td>
+                <td class="cell-images">
+                    <img src="{{ r.image1.url }}" alt="Изображение 1" class="thumb">
+                    <img src="{{ r.image2.url }}" alt="Изображение 2" class="thumb">
+                </td>
+                <td>{{ r.dhash_score }}</td>
+                <td>{{ r.ssim_score }}</td>
+                <td>{{ r.mse_score }}</td>
+                <td>{% if r.psnr_score is not None %}{{ r.psnr_score }}{% else %}&infin;{% endif %}</td>
+                <td>{{ r.histogram_score }}</td>
+                <td>{{ r.orb_score }}%</td>
+                <td>
+                    <span class="method-badge {% if r.is_similar %}badge-similar{% else %}badge-different{% endif %}">
+                        {% if r.is_similar %}Схожи{% else %}Различаются{% endif %}
+                    </span>
+                </td>
+                <td>{{ r.created_at|date:"d.m.Y H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <p class="empty-state">Сравнений пока нет. <a href="{% url 'comparison:index' %}">Сравнить изображения</a></p>
+{% endif %}
+{% endblock %}

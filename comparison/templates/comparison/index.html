@@ -1,0 +1,54 @@
+{% extends "comparison/base.html" %}
+
+{% block title %}Сравнить изображения{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Сравнение изображений</h1>
+<p class="page-subtitle">Загрузите два изображения для анализа их схожести</p>
+
+<form method="post" enctype="multipart/form-data" class="upload-form">
+    {% csrf_token %}
+
+    <div class="upload-grid">
+        <div class="upload-card">
+            <label for="file-input-1" class="upload-label">
+                <div class="upload-placeholder" id="preview-area-1">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span class="upload-text">Изображение 1</span>
+                    <span class="upload-hint">Нажмите для выбора файла</span>
+                </div>
+            </label>
+            {{ form.image1 }}
+            {% if form.image1.errors %}
+                <div class="field-error">{{ form.image1.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <div class="upload-card">
+            <label for="file-input-2" class="upload-label">
+                <div class="upload-placeholder" id="preview-area-2">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span class="upload-text">Изображение 2</span>
+                    <span class="upload-hint">Нажмите для выбора файла</span>
+                </div>
+            </label>
+            {{ form.image2 }}
+            {% if form.image2.errors %}
+                <div class="field-error">{{ form.image2.errors.0 }}</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Сравнить</button>
+    </div>
+</form>
+{% endblock %}

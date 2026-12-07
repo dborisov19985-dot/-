@@ -1,0 +1,13 @@
+[project]
+name = "image-comparison"
+version = "0.1.0"
+description = "Приложение для анализа схожести изображений"
+requires-python = ">=3.13"
+dependencies = [
+    "django>=6.0",
+    "pillow>=12.0",
+    "imagehash>=4.3",
+    "scikit-image>=0.26",
+    "opencv-python>=4.13",
+    "numpy>=2.0",
+]

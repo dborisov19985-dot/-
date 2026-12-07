@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Анализ схожести изображений{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'comparison/css/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="{% url 'comparison:index' %}" class="logo">ImageCompare</a>
+            <nav class="nav">
+                <a href="{% url 'comparison:index' %}" class="nav-link">Сравнить</a>
+                <a href="{% url 'comparison:history' %}" class="nav-link">История</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Анализ схожести изображений &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'comparison/js/main.js' %}"></script>
+</body>
+</html>

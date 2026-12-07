@@ -1,0 +1,62 @@
+{% extends "comparison/base.html" %}
+
+{% block title %}Результаты сравнения{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Результаты сравнения</h1>
+
+<div class="images-grid">
+    <div class="image-card">
+        <h3>Изображение 1</h3>
+        <img src="{{ result.image1.url }}" alt="Изображение 1">
+    </div>
+    <div class="image-card">
+        <h3>Изображение 2</h3>
+        <img src="{{ result.image2.url }}" alt="Изображение 2">
+    </div>
+</div>
+
+<div class="verdict {% if report.overall_similar %}verdict-similar{% else %}verdict-different{% endif %}">
+    {% if report.overall_similar %}
+        <svg class="verdict-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span class="verdict-text">Изображения схожи</span>
+    {% else %}
+        <svg class="verdict-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+        </svg>
+        <span class="verdict-text">Изображения различаются</span>
+    {% endif %}
+    <span class="verdict-detail">{{ report.similar_count }} из {{ report.total_count }} метрик указывают на сходство</span>
+</div>
+
+<div class="methods-grid">
+    {% for method in report.methods %}
+    <div class="method-card {% if method.is_similar %}method-similar{% else %}method-different{% endif %}">
+        <div class="method-header">
+            <h3 class="method-name">{{ method.name }}</h3>
+            <span class="method-badge {% if method.is_similar %}badge-similar{% else %}badge-different{% endif %}">
+                {% if method.is_similar %}Схожи{% else %}Различаются{% endif %}
+            </span>
+        </div>
+        <div class="method-score">
+            {% if method.score is not None %}
+                {{ method.score }}{% if method.unit %} {{ method.unit }}{% endif %}
+            {% else %}
+                &#8734;
+            {% endif %}
+        </div>
+        <p class="method-description">{{ method.description }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="form-actions">
+    <a href="{% url 'comparison:index' %}" class="btn btn-primary">Новое сравнение</a>
+    <a href="{% url 'comparison:history' %}" class="btn btn-secondary">История</a>
+</div>
+{% endblock %}
