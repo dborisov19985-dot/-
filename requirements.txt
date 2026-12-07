@@ -1,4 +1,6 @@
 django
 pillow
-opencv-python-headless
 numpy
+opencv-python-headless
+imagehash
+scikit-image
