@@ -28,7 +28,7 @@ DEBUG = True
 ALLOWED_HOSTS = ['*']
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://dborisov19985-dot-6fde.twc1.net',
+    'https://dborisov19985-dot-b31f.twc1.net',
 ]
 
 # Application definition
