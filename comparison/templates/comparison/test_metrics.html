@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тест метрик схожести</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; background: #fafafa; }
+  table { border-collapse: collapse; margin: 1rem 0; }
+  th, td { border: 1px solid #ccc; padding: 4px 10px; font-size: 14px; text-align: center; }
+  th { background: #eee; }
+  .ok { color: #1a7f37; } .bad { color: #c0392b; }
+  img.plot { max-width: 100%; border: 1px solid #ddd; margin-bottom: 2rem; }
+</style>
+</head>
+<body>
+<h1>Тест метрик схожести</h1>
+<p>Загрузите одно изображение — система сгенерирует 29 искажённых копий,
+сравнит каждую с оригиналом по 6 метрикам и построит графики.</p>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <input type="file" name="image" accept="image/*" required>
+  <button type="submit">Прогнать тест</button>
+</form>
+
+{% if error %}<p class="bad">{{ error }}</p>{% endif %}
+
+{% if rows %}
+<h2>Результаты</h2>
+<table>
+  <tr><th>Искажение</th><th>Уровень</th><th>MSE</th><th>PSNR, дБ</th>
+      <th>SSIM</th><th>Хеш, %</th><th>Гистограммы</th><th>ORB, %</th>
+      <th>Голосов за похожесть</th><th>Итог</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.искажение }}</td><td>{{ r.уровень }}</td>
+    <td>{{ r.mse }}</td><td>{{ r.psnr }}</td><td>{{ r.ssim }}</td>
+    <td>{{ r.hash_pct }}</td><td>{{ r.hist }}</td><td>{{ r.orb }}</td>
+    <td>{{ r.similar_count }}/6</td>
+    <td class="{% if r.overall_similar %}ok{% else %}bad{% endif %}">
+      {% if r.overall_similar %}похоже{% else %}не похоже{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% for name, uri in plots.items %}
+  <h2>{{ name }}</h2>
+  <img class="plot" src="{{ uri }}" alt="График: {{ name }}">
+{% endfor %}
+{% endif %}
+</body>
+</html>
