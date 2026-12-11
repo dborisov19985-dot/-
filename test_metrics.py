@@ -1,5 +1,3 @@
-"""Тестирование метрик схожести: генерация искажённых копий изображения,
-расчёт 6 метрик (те же, что в приложении) и построение графиков.
 
 CLI:  python test_metrics.py путь/к/картинке.png
 Django: run_test(pil_image, save_variants=False) -> {'table': [...], 'plots': {имя: png_bytes}}
