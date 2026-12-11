@@ -5,10 +5,6 @@ CLI:  python test_metrics.py путь/к/картинке.png
 Django: run_test(pil_image, save_variants=False) -> {'table': [...], 'plots': {имя: png_bytes}}
 """
 
-CLI:  python test_metrics.py путь/к/картинке.png
-Django: run_test(pil_image, save_variants=False) -> {'table': [...], 'plots': {имя: png_bytes}}
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -69,7 +65,6 @@ def _resize_to_match(img1: Image.Image, img2: Image.Image):
 def _dhash_bits(img: Image.Image) -> np.ndarray:
     """dHash 8x9: 64 бита, сравнение соседних пикселей по строкам."""
     gray = img.convert("L").resize((9, 8), Image.LANCZOS)
-
     arr = np.asarray(gray, dtype=np.int16)
     return (arr[:, 1:] > arr[:, :-1]).flatten()
 
