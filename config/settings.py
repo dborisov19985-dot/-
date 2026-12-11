@@ -28,8 +28,9 @@ DEBUG = True
 ALLOWED_HOSTS = ['*']
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://dborisov19985-dot-b31f.twc1.net',
+    'https://1111.de4.netrun.io',
 ]
+
 
 # Application definition
 
