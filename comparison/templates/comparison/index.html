@@ -1,17 +1,7 @@
 {% extends "comparison/base.html" %}
 
 {% block title %}Сравнить изображения{% endblock %}
-<a href="/metrics-test/" style="
-    display: inline-block;
-    margin-top: 15px;
-    padding: 12px 24px;
-    background: #4a90d9;
-    color: white;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 16px;">
-    📊 Графики метрик
-</a>
+
 
 {% block content %}
 <h1 class="page-title">Сравнение изображений</h1>
@@ -61,5 +51,16 @@
     <div class="form-actions">
         <button type="submit" class="btn btn-primary">Сравнить</button>
     </div>
-</form>
+</form> 
+<a href="/metrics-test/" style="
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 24px;
+    background: #4a90d9;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;">
+    📊 Графики метрик
+</a>
 {% endblock %}
